@@ -15,7 +15,16 @@ const year = new Date().getFullYear()
 
 <footer class="footer">
   <div class="footer__inner shell">
-    <p class="footer__line">{name} — {year}</p>
+    <div class="footer__identity">
+      <p class="footer__line">{name} — {year}</p>
+      <p class="footer__credit t-small">
+        {t('footer.designCredit', lang)} Melandinou Anastasia,{' '}
+        <a href="https://melandin.com" rel="noopener">melandin.com</a>
+        <span aria-hidden="true"> · </span>
+        {t('footer.codeCredit', lang)}{' '}
+        <a href="https://densetheory.cc" rel="noopener">densetheory.cc</a>
+      </p>
+    </div>
     <div class="footer__links">
       <a class="footer__privacy" href={localePath('/privacy', lang)}>{t('footer.privacy', lang)}</a>
     </div>
@@ -38,10 +47,24 @@ const year = new Date().getFullYear()
     padding-block: 24px;
   }
 
+  .footer__identity {
+    display: grid;
+    gap: 4px;
+  }
+
   .footer__line {
     color: var(--graphite);
     font-size: var(--text-note);
     line-height: 1.4;
+  }
+
+  .footer__credit {
+    color: var(--muted-text);
+    line-height: 1.4;
+  }
+
+  .footer__credit a {
+    text-underline-offset: 0.15em;
   }
 
   .footer__links {

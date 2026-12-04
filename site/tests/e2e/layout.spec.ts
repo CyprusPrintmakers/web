@@ -66,6 +66,26 @@ test.describe('layout', () => {
     }
   })
 
+  test('the footer credits the designer and the developer', async ({ page }) => {
+    await page.goto('/about')
+
+    const footer = page.locator('footer')
+    await expect(footer).toContainText(
+      'Visual design by Melandinou Anastasia, melandin.com',
+    )
+    await expect(footer.getByRole('link', { name: 'melandin.com' })).toHaveAttribute(
+      'href',
+      'https://melandin.com',
+    )
+    await expect(footer.getByRole('link', { name: 'densetheory.cc' })).toHaveAttribute(
+      'href',
+      'https://densetheory.cc',
+    )
+
+    await page.goto('/el/about')
+    await expect(footer).toContainText('Οπτικός σχεδιασμός από')
+  })
+
   test('the footer rule is full-bleed beyond the 1514 px frame', async ({ page }) => {
     await page.setViewportSize({ width: 1728, height: 1000 })
     await page.goto('/about')

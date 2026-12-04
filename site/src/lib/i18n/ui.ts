@@ -20,6 +20,8 @@ const en = {
 
   'a11y.skipToContent': 'Skip to content',
   'footer.privacy': 'Privacy policy',
+  'footer.designCredit': 'Visual design by',
+  'footer.codeCredit': 'Code & web by',
 
   'contact.visit': 'Visit',
   'contact.hours': 'Hours',
@@ -126,6 +128,8 @@ const el: Record<UIKey, string> = {
 
   'a11y.skipToContent': 'Μετάβαση στο περιεχόμενο',
   'footer.privacy': 'Πολιτική απορρήτου',
+  'footer.designCredit': 'Οπτικός σχεδιασμός από',
+  'footer.codeCredit': 'Κώδικας & ιστοσελίδα από',
 
   'contact.visit': 'Επίσκεψη',
   'contact.hours': 'Ώρες',
