@@ -8,6 +8,8 @@
   --control: #d9d9d9;
   /* Image plates stay on paper in both themes. */
   --plate: #fff;
+  /* A seamless paper grain; the body paints it over the flat paper colour. */
+  --paper-texture: url('/textures/paper-grain-light.webp');
 
   /* Type */
   --font-sans: "Geologica", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -52,4 +54,5 @@
   --graphite: #d0d0d0;
   --control: #2a2a2a;
   --plate: #fff;
+  --paper-texture: url('/textures/paper-grain-dark.webp');
 }

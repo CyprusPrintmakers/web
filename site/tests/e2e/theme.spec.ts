@@ -46,6 +46,24 @@ test.describe('theme', () => {
     )
   })
 
+  test('the paper grain switches with the theme', async ({ page }) => {
+    await page.goto('/about')
+
+    const lightImage = await page
+      .locator('body')
+      .evaluate(element => getComputedStyle(element).backgroundImage)
+    expect(lightImage).toContain('paper-grain-light')
+
+    await page.getByRole('button', { name: /dark mode/i }).click()
+    const darkImage = await page
+      .locator('body')
+      .evaluate(element => getComputedStyle(element).backgroundImage)
+    expect(darkImage).toContain('paper-grain-dark')
+
+    const response = await page.request.get('/textures/paper-grain-dark.webp')
+    expect(response.ok()).toBeTruthy()
+  })
+
   test('keeps the mark readable and the meta colour in step', async ({ page }) => {
     await page.goto('/about')
     await page.getByRole('button', { name: /dark mode/i }).click()

@@ -63,7 +63,10 @@ html {
 }
 
 body {
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--paper-texture);
+  background-repeat: repeat;
+  background-size: 256px 256px;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--text-body);
@@ -72,6 +75,12 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   transition: background-color 200ms var(--ease-out-expo), color 200ms var(--ease-out-expo);
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  body {
+    background-image: none;
+  }
 }
 
 p {
