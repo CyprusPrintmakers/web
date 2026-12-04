@@ -26,102 +26,86 @@ const items: Array<{ key: UIKey; path: string }> = [
 const currentPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/$/, '')
 const wordmark = brandWordmark(lang)
 const menuLabel = t('nav.menu', lang)
+const showNavBrand = showBrand && !homeHero
 ---
 
 <header class="header shell">
-  {
-    homeHero ? (
-      <div class="header__top header__top--home">
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="home-menu"
-          data-menu-toggle
+  <div class:list={['header__top', { 'header__top--nobrand': !showNavBrand }]}>
+    {
+      showNavBrand && (
+        <a
+          class="header__brand"
+          href={localePath('/', lang)}
+          aria-label={`ΚΥΠΡΙΟΙ ΧΑΡΑΚΤΕΣ — ${wordmark.join(' ')}`}
         >
-          <span class="menu-toggle__lines" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-          <span class="sr-only">{menuLabel}</span>
-        </button>
+          <img
+            class="header__mark"
+            src="/mark.svg"
+            alt=""
+            width="581"
+            height="560"
+            decoding="async"
+          />
+        </a>
+      )
+    }
 
-        <div class="header__menu" id="home-menu" data-menu-panel hidden>
-          <nav class="header__menu-nav" aria-label={menuLabel}>
-            <ul class="nav__list nav__list--panel">
-              {items.map(item => {
-                const href = localePath(item.path, lang)
-                const active = currentPath === href
-                return (
-                  <li class="nav__item">
-                    <a
-                      class={`nav__link${active ? ' nav__link--active' : ''}`}
-                      href={href}
-                      aria-current={active ? 'page' : undefined}
-                    >
-                      {t(item.key, lang)}
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
-          <div class="header__menu-actions">
-            <LanguageSwitcher lang={lang} alternates={alternates} />
-            <ThemeToggle lang={lang} />
-          </div>
-        </div>
-      </div>
-    ) : (
-      <div class:list={['header__top', { 'header__top--nobrand': !showBrand }]}>
-        {showBrand && (
-          <a
-            class="header__brand"
-            href={localePath('/', lang)}
-            aria-label={`ΚΥΠΡΙΟΙ ΧΑΡΑΚΤΕΣ — ${wordmark.join(' ')}`}
-          >
-            <img
-              class="header__mark"
-              src="/mark.svg"
-              alt=""
-              width="581"
-              height="560"
-              decoding="async"
-            />
-          </a>
-        )}
-
-        <nav class="nav">
-          <ul class="nav__list">
-            {items.map(item => {
-              const href = localePath(item.path, lang)
-              const active = currentPath === href
-              return (
-                <li class="nav__item">
-                  <a
-                    class={`nav__link${active ? ' nav__link--active' : ''}`}
-                    href={href}
-                    aria-current={active ? 'page' : undefined}
-                  >
-                    {t(item.key, lang)}
-                  </a>
-                </li>
-              )
-            })}
-            <li class="nav__item nav__item--lang">
-              <LanguageSwitcher lang={lang} alternates={alternates} />
+    <nav class="nav" id="primary-nav" data-menu-panel aria-label={menuLabel} hidden>
+      <ul class="nav__list">
+        {items.map(item => {
+          const href = localePath(item.path, lang)
+          const active = currentPath === href
+          return (
+            <li class="nav__item">
+              <a
+                class={`nav__link${active ? ' nav__link--active' : ''}`}
+                href={href}
+                aria-current={active ? 'page' : undefined}
+              >
+                {t(item.key, lang)}
+              </a>
             </li>
-          </ul>
-        </nav>
+          )
+        })}
+        <li class="nav__item nav__item--lang">
+          <LanguageSwitcher lang={lang} alternates={alternates} />
+        </li>
+      </ul>
+    </nav>
 
-        <div class="header__actions">
-          <ThemeToggle lang={lang} />
-        </div>
-      </div>
-    )
-  }
+    <div class="header__actions">
+      <ThemeToggle lang={lang} />
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        data-menu-toggle
+      >
+        <span class="menu-toggle__lines" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+        <span class="sr-only">{menuLabel}</span>
+      </button>
+    </div>
+  </div>
 </header>
+
+<noscript>
+  <style is:inline>
+    @media (max-width: 899.98px) {
+      #primary-nav[hidden] {
+        display: block;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+    }
+  </style>
+</noscript>
 
 <script is:inline src="/scripts/header-menu.js" defer></script>
 
@@ -144,13 +128,6 @@ const menuLabel = t('nav.menu', lang)
     grid-template-columns: 1fr auto;
   }
 
-  .header__top--home {
-    align-items: center;
-    display: flex;
-    justify-content: flex-start;
-    position: relative;
-  }
-
   .header__brand {
     align-items: center;
     color: inherit;
@@ -167,11 +144,10 @@ const menuLabel = t('nav.menu', lang)
     width: 100%;
   }
 
-
   .header__actions {
     align-items: center;
     display: flex;
-    gap: 12px;
+    gap: 8px;
     grid-area: actions;
   }
 
@@ -183,7 +159,7 @@ const menuLabel = t('nav.menu', lang)
 
   .nav__list {
     align-items: center;
-    column-gap: clamp(12px, 3.3vw, 50px);
+    column-gap: clamp(12px, 2.4vw, 40px);
     display: flex;
     flex-wrap: wrap;
     list-style: none;
@@ -215,7 +191,7 @@ const menuLabel = t('nav.menu', lang)
     border: 0;
     color: inherit;
     cursor: pointer;
-    display: inline-flex;
+    display: none;
     height: 44px;
     justify-content: center;
     padding: 0;
@@ -240,48 +216,13 @@ const menuLabel = t('nav.menu', lang)
     outline-offset: 3px;
   }
 
-  .header__menu {
-    background: var(--paper);
-    border: var(--rule);
-    left: 0;
-    min-width: 280px;
-    padding: 20px;
-    position: absolute;
-    right: auto;
-    top: calc(100% + 8px);
-    z-index: 30;
-  }
-
-  .header__menu[hidden] {
-    display: none;
-  }
-
-  .nav__list--panel {
-    align-items: start;
-    display: grid;
-    gap: 10px;
-  }
-
-  .nav__list--panel .nav__link {
-    font-size: var(--text-body);
-  }
-
-  .header__menu-actions {
-    align-items: center;
-    border-top: var(--rule);
-    display: flex;
-    gap: 16px;
-    justify-content: space-between;
-    margin-top: 18px;
-    padding-top: 14px;
-  }
-
-  @media (max-width: 899px) {
+  @media (max-width: 899.98px) {
     .header__top {
+      align-items: center;
       grid-template-areas:
-        'brand . actions'
-        'nav nav nav';
-      grid-template-columns: auto 1fr auto;
+        'brand actions'
+        'nav nav';
+      grid-template-columns: auto 1fr;
     }
 
     .header__top--nobrand {
@@ -292,23 +233,48 @@ const menuLabel = t('nav.menu', lang)
     }
 
     .header__top--nobrand .header__actions {
-      justify-self: end;
-    }
-
-    .nav {
       justify-self: start;
     }
 
-    .header__menu {
-      left: 0;
-      min-width: 0;
-      right: 0;
+    /* The committee asked for the home burger on the left. */
+    .header__top--nobrand .menu-toggle {
+      order: -1;
+    }
+
+    .nav {
+      background: var(--paper);
+      border: var(--rule);
+      justify-self: stretch;
+      padding: 16px;
+    }
+
+    .nav[hidden] {
+      display: none;
+    }
+
+    .nav__list {
+      align-items: start;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav__link {
+      font-size: var(--text-body);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
     }
   }
 
   @media (min-width: 900px) {
     .header {
       padding-block-start: var(--pad);
+    }
+
+    /* `hidden` is the mobile initial state; desktop always shows the row. */
+    .nav[hidden] {
+      display: block;
     }
   }
 </style>

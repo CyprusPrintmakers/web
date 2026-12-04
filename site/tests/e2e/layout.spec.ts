@@ -11,7 +11,7 @@ test.describe('layout', () => {
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await expect(page.getByRole('link', { name: 'Skip to content' })).toHaveCount(1)
-    await expect(page.getByRole('navigation').getByRole('link')).toHaveText(englishNav)
+    await expect(page.locator('#primary-nav .nav__link')).toHaveText(englishNav)
   })
 
   test('serves the Greek frame at /el', async ({ page }) => {
@@ -20,7 +20,7 @@ test.describe('layout', () => {
     await openHomeMenu(page)
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'el')
-    await expect(page.getByRole('navigation').getByRole('link').first()).toHaveText('ΣΧΕΤΙΚΑ')
+    await expect(page.locator('#primary-nav .nav__link').first()).toHaveText('ΣΧΕΤΙΚΑ')
     await expect(page.locator('link[rel="alternate"][hreflang="el"]')).toHaveAttribute('href', /\/el/)
   })
 
@@ -32,6 +32,69 @@ test.describe('layout', () => {
 
     await expect(switcher.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '/')
     await expect(switcher.getByRole('link', { name: 'ΕΛ' })).toHaveAttribute('href', '/el')
+  })
+
+  test('desktop shows the one-row menu on home and inner pages', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+
+    for (const path of ['/', '/about']) {
+      await page.goto(path)
+      await enterHome(page)
+
+      await expect(page.locator('#primary-nav')).toBeVisible()
+      await expect(page.locator('#primary-nav .nav__link')).toHaveCount(5)
+      await expect(page.locator('[data-menu-toggle]')).toBeHidden()
+    }
+  })
+
+  test('mobile uses the hamburger on home and inner pages', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+
+    for (const path of ['/', '/about']) {
+      await page.goto(path)
+      await enterHome(page)
+
+      const toggle = page.locator('[data-menu-toggle]')
+      await expect(toggle).toBeVisible()
+      await expect(page.locator('#primary-nav')).toBeHidden()
+
+      await toggle.click()
+      await expect(page.locator('#primary-nav')).toBeVisible()
+      await expect(page.locator('#primary-nav .nav__link')).toHaveCount(5)
+    }
+  })
+
+  test('the footer rule is full-bleed beyond the 1514 px frame', async ({ page }) => {
+    await page.setViewportSize({ width: 1728, height: 1000 })
+    await page.goto('/about')
+
+    const box = await page.locator('footer').evaluate(element => {
+      const rect = element.getBoundingClientRect()
+      return {
+        left: rect.left,
+        right: rect.right,
+        viewport: document.documentElement.clientWidth,
+      }
+    })
+
+    expect(box.left).toBe(0)
+    expect(Math.abs(box.right - box.viewport)).toBeLessThanOrEqual(1)
+  })
+
+  test('no page overflows horizontally', async ({ page }) => {
+    for (const width of [390, 1024, 1440, 1728]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/contact')
+
+      expect(
+        await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+      ).toBeLessThanOrEqual(1)
+    }
   })
 
   test('staging adds noindex but no footer badge', async ({ page }) => {

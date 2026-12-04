@@ -32,29 +32,39 @@ const mapLabel = lang === 'en' ? 'Open in Google Maps' : 'Άνοιγμα στο�
   <article class="contact">
     <h1 class="sr-only">{t('nav.contact', lang)}</h1>
 
+    <p class="contact__note t-body" data-reveal>
+      <LocalizedText value={contact.openingNote} lang={lang} />
+    </p>
+
     <div class="contact__grid">
-      <div class="contact__note t-title" data-reveal>
-        <LocalizedText value={contact.openingNote} lang={lang} as="p" />
-        <p class="contact__hours t-small">
+      <section class="contact__col" data-reveal>
+        <h2 class="contact__label t-label">{t('contact.visit', lang)}</h2>
+        <address class="contact__address t-note">
+          {address.map(line => <span class="contact__line">{line}</span>)}
+          {
+            mapUrl && (
+              <a class="contact__map t-small" href={mapUrl} rel="noopener">
+                {mapLabel}
+              </a>
+            )
+          }
+        </address>
+      </section>
+
+      <section class="contact__col" data-reveal style="--reveal-delay: 60ms">
+        <h2 class="contact__label t-label">{t('contact.hours', lang)}</h2>
+        <p class="contact__hours t-note">
           <LocalizedText value={contact.officeHours} lang={lang} />
         </p>
-      </div>
+      </section>
 
-      <address class="contact__address t-title" data-reveal style="--reveal-delay: 80ms">
-        {address.map(line => <span class="contact__line">{line}</span>)}
-        {
-          mapUrl && (
-            <a class="contact__map t-small" href={mapUrl} rel="noopener">
-              {mapLabel}
-            </a>
-          )
-        }
-      </address>
-
-      <div class="contact__channels t-title" data-reveal style="--reveal-delay: 160ms">
-        <a class="contact__line" href={telHref}>{details.phone}</a>
-        <a class="contact__line" href={emailHref}>{details.email}</a>
-      </div>
+      <section class="contact__col" data-reveal style="--reveal-delay: 120ms">
+        <h2 class="contact__label t-label">{t('contact.write', lang)}</h2>
+        <div class="contact__channels">
+          <a class="contact__line t-note" href={telHref}>{details.phone}</a>
+          <a class="contact__line t-note" href={emailHref}>{details.email}</a>
+        </div>
+      </section>
     </div>
 
     <section class="contact__form" aria-labelledby="contact-form-heading" data-reveal>
@@ -70,6 +80,11 @@ const mapLabel = lang === 'en' ? 'Open in Google Maps' : 'Άνοιγμα στο�
     flex-direction: column;
   }
 
+  .contact__note {
+    margin-bottom: clamp(32px, 4vw, 56px);
+    max-width: var(--measure);
+  }
+
   .contact__grid {
     align-items: start;
     display: grid;
@@ -78,25 +93,33 @@ const mapLabel = lang === 'en' ? 'Open in Google Maps' : 'Άνοιγμα στο�
     margin-bottom: clamp(48px, 6vw, 96px);
   }
 
-  .contact__note {
-    grid-column: 1;
+  .contact__col {
+    border-top: var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .contact__label {
+    margin: 0;
+  }
+
+  .contact__address {
+    display: flex;
+    flex-direction: column;
+    font-style: normal;
+    gap: 2px;
   }
 
   .contact__hours {
     color: var(--muted-text);
-    margin-top: 24px;
-  }
-
-  .contact__address {
-    font-style: normal;
-    grid-column: 2;
   }
 
   .contact__channels {
-    color: var(--muted-text);
     display: flex;
     flex-direction: column;
-    grid-column: 3;
+    gap: 2px;
   }
 
   .contact__channels a {
@@ -114,9 +137,9 @@ const mapLabel = lang === 'en' ? 'Open in Google Maps' : 'Άνοιγμα στο�
   }
 
   .contact__map {
-    color: inherit;
+    color: var(--muted-text);
     display: inline-block;
-    margin-top: 24px;
+    margin-top: 8px;
   }
 
   .contact__form {
@@ -133,12 +156,6 @@ const mapLabel = lang === 'en' ? 'Open in Google Maps' : 'Άνοιγμα στο�
   @media (max-width: 767.98px) {
     .contact__grid {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .contact__note,
-    .contact__address,
-    .contact__channels {
-      grid-column: 1;
     }
   }
 </style>

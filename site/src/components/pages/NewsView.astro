@@ -32,35 +32,46 @@ const { items, pages } = paginate(newestFirst, page, 10)
   alternates={{ en: '/news', el: '/el/news' }}
 >
   <article class="news">
-    <h1 class="news__heading t-display">{t('news.heading', lang)}</h1>
+    <h1 class="news__heading t-display" data-reveal>{t('news.heading', lang)}</h1>
 
-    <ul class="news__list">
-      {
-        items.map(post => {
-          const excerpt = pickLocalized(post.excerpt, lang)
-          const date = formatDate(post.publishedAt, lang)
-          const href = localePath(`/news/${post.slug}`, lang)
+    {
+      items.length === 0 ? (
+        <p class="news__empty t-body" data-reveal style="--reveal-delay: 80ms">
+          {t('news.empty', lang)}
+        </p>
+      ) : (
+        <ul class="news__list">
+          {items.map((post, index) => {
+            const excerpt = pickLocalized(post.excerpt, lang)
+            const date = formatDate(post.publishedAt, lang)
+            const href = localePath(`/news/${post.slug}`, lang)
 
-          return (
-            <li class="news__item" data-post>
-              <a class="news__title t-title" href={href}>
-                <LocalizedText value={post.title} lang={lang} />
-              </a>
-              {date !== '' && (
-                <time class="news__date t-small" datetime={post.publishedAt}>
-                  {date}
-                </time>
-              )}
-              {excerpt.text !== '' && (
-                <p class="news__excerpt t-body" lang={excerpt.isFallback ? 'en' : lang}>
-                  {excerpt.text}
-                </p>
-              )}
-            </li>
-          )
-        })
-      }
-    </ul>
+            return (
+              <li
+                class="news__item"
+                data-post
+                data-reveal
+                style={`--reveal-delay: ${Math.min(index, 6) * 60}ms`}
+              >
+                <a class="news__title t-title" href={href}>
+                  <LocalizedText value={post.title} lang={lang} />
+                </a>
+                {date !== '' && (
+                  <time class="news__date t-small" datetime={post.publishedAt}>
+                    {date}
+                  </time>
+                )}
+                {excerpt.text !== '' && (
+                  <p class="news__excerpt t-body" lang={excerpt.isFallback ? 'en' : lang}>
+                    {excerpt.text}
+                  </p>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      )
+    }
 
     {
       pages > 1 && (
@@ -100,6 +111,13 @@ const { items, pages } = paginate(newestFirst, page, 10)
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  .news__empty {
+    border-top: var(--rule);
+    color: var(--muted-text);
+    max-width: 40em;
+    padding-top: 24px;
   }
 
   .news__item {

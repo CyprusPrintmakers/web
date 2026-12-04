@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import Figure from '../ui/Figure.astro'
+import Lightbox from '../ui/Lightbox.astro'
 import LocalizedText from '../ui/LocalizedText.astro'
 import Prose from '../ui/Prose.astro'
 import Rule from '../ui/Rule.astro'
@@ -68,13 +69,20 @@ const dates =
 
     {
       cover.src !== undefined && (
-        <Figure
-          src={cover.src}
-          alt={cover.alt}
-          width={cover.width}
-          height={cover.height}
-          lang={lang}
-        />
+        <a
+          class="project__cover"
+          href={cover.src}
+          data-lightbox
+          data-lightbox-alt={cover.alt}
+        >
+          <Figure
+            src={cover.src}
+            alt={cover.alt}
+            width={cover.width}
+            height={cover.height}
+            lang={lang}
+          />
+        </a>
       )
     }
 
@@ -89,13 +97,30 @@ const dates =
           <div class="project__gallery-grid">
             {gallery.map(image => (
               <div data-gallery-item>
-                <Figure
-                  src={image.src}
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  lang={lang}
-                />
+                {image.src !== undefined ? (
+                  <a
+                    class="project__gallery-link"
+                    href={image.src}
+                    data-lightbox
+                    data-lightbox-alt={image.alt}
+                  >
+                    <Figure
+                      src={image.src}
+                      alt={image.alt}
+                      width={image.width}
+                      height={image.height}
+                      lang={lang}
+                    />
+                  </a>
+                ) : (
+                  <Figure
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    lang={lang}
+                  />
+                )}
               </div>
             ))}
           </div>
@@ -137,6 +162,8 @@ const dates =
       )
     }
   </article>
+
+  <Lightbox slot="overlay" lang={lang} />
 </BaseLayout>
 
 <style>
@@ -160,6 +187,12 @@ const dates =
   .project__summary {
     margin: 0 0 clamp(32px, 5vw, 64px);
     max-width: 40em;
+  }
+
+  .project__cover,
+  .project__gallery-link {
+    cursor: zoom-in;
+    display: block;
   }
 
   .project__body {

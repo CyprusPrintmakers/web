@@ -271,20 +271,21 @@ test("the skip link is hidden and tab cannot leave the cover's skip control", as
   }
 })
 
-test('the home burger and its panel sit on the left', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
+test('the mobile burger and its panel sit on the left', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await enterHome(page)
 
   const toggle = page.locator('[data-menu-toggle]')
   const toggleBox = await toggle.boundingBox()
   expect(toggleBox).not.toBeNull()
-  expect(toggleBox!.x).toBeLessThan(200)
+  expect(toggleBox!.x).toBeLessThan(60)
 
   await toggle.click()
-  const panelBox = await page.locator('#home-menu').boundingBox()
+  const panelBox = await page.locator('#primary-nav').boundingBox()
   expect(panelBox).not.toBeNull()
-  expect(panelBox!.x).toBeLessThan(200)
+  expect(panelBox!.x).toBeLessThan(60)
 })
 
 test('the menu starts with About', async ({ page }) => {
@@ -293,7 +294,7 @@ test('the menu starts with About', async ({ page }) => {
   await openHomeMenu(page)
 
   const hrefs = await page
-    .locator('#home-menu .nav__link')
+    .locator('#primary-nav .nav__link')
     .evaluateAll(links => links.map(link => link.getAttribute('href')))
   expect(hrefs).toEqual(['/about', '/members', '/projects', '/news', '/contact'])
 })

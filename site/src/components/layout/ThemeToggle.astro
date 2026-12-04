@@ -16,7 +16,12 @@ const { lang } = Astro.props
   aria-label={t('theme.toggle', lang)}
   aria-pressed="false"
 >
-  <span class="theme-toggle__mark" aria-hidden="true"></span>
+  <span class="theme-toggle__mark" aria-hidden="true">
+    <svg class="theme-toggle__icon" viewBox="0 0 24 24" width="20" height="20" focusable="false">
+      <circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M12 1.75a10.25 10.25 0 0 0 0 20.5Z" fill="currentColor" />
+    </svg>
+  </span>
 </button>
 
 <script is:inline>
@@ -38,7 +43,7 @@ const { lang } = Astro.props
         button.setAttribute('aria-pressed', String(dark))
       }
       const meta = document.querySelector('meta[name="theme-color"]')
-      if (meta) meta.setAttribute('content', dark ? '#0b0b0b' : '#ffffff')
+      if (meta) meta.setAttribute('content', dark ? '#121212' : '#ffffff')
     }
 
     // Astro swaps the document on client-side navigation, which drops the
@@ -77,29 +82,21 @@ const { lang } = Astro.props
     color: inherit;
     cursor: pointer;
     display: inline-flex;
-    height: 32px;
+    height: 44px;
     justify-content: center;
     padding: 0;
-    width: 32px;
+    width: 44px;
   }
 
   .theme-toggle__mark {
-    border: 1px solid currentColor;
     display: block;
-    height: 14px;
-    position: relative;
-    width: 14px;
+    height: 20px;
+    width: 20px;
   }
 
-  .theme-toggle__mark::after {
-    background: currentColor;
-    content: '';
-    inset: 2px 2px 2px 50%;
-    position: absolute;
-  }
-
-  :global(html[data-theme='dark']) .theme-toggle__mark::after {
-    inset: 2px 50% 2px 2px;
+  .theme-toggle__icon {
+    height: 20px;
+    width: 20px;
   }
 
   .theme-toggle:focus-visible {

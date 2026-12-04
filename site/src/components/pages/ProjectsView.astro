@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import Figure from '../ui/Figure.astro'
+import Lightbox from '../ui/Lightbox.astro'
 import LocalizedText from '../ui/LocalizedText.astro'
 import { getContent } from '../../lib/content/source'
 import { imageAttrs } from '../../lib/media'
@@ -31,7 +32,7 @@ const newestFirst = [...projects].sort((a, b) => b.year - a.year)
   <article class="projects">
     <h1 class="sr-only">{t('projects.heading', lang)}</h1>
 
-    <div class="projects__head t-label" aria-hidden="true">
+    <div class="projects__head t-label" aria-hidden="true" data-reveal>
       <span>{t('projects.indexLabel', lang)}</span>
       <span>{t('projects.nameLabel', lang)}</span>
       <span>{t('projects.yearLabel', lang)}</span>
@@ -49,6 +50,8 @@ const newestFirst = [...projects].sort((a, b) => b.year - a.year)
               data-project
               data-year={String(project.year)}
               data-preview={cover.src}
+              data-reveal
+              style={`--reveal-delay: ${Math.min(index, 6) * 60}ms`}
             >
               <details class="projects__entry" id={`project-${project.slug}`} name="project">
                 <summary class="projects__row">
@@ -62,9 +65,23 @@ const newestFirst = [...projects].sort((a, b) => b.year - a.year)
                 </summary>
 
                 <div class="projects__body">
-                  {cover.src !== undefined && (
+                  {cover.src !== undefined ? (
+                    <a
+                      class="projects__cover"
+                      href={cover.src}
+                      data-lightbox
+                      data-lightbox-alt={cover.alt}
+                    >
+                      <Figure
+                        src={cover.src}
+                        alt={cover.alt}
+                        width={cover.width}
+                        height={cover.height}
+                        lang={lang}
+                      />
+                    </a>
+                  ) : (
                     <Figure
-                      src={cover.src}
                       alt={cover.alt}
                       width={cover.width}
                       height={cover.height}
@@ -94,6 +111,8 @@ const newestFirst = [...projects].sort((a, b) => b.year - a.year)
       <img alt="" width="600" height="400" decoding="async" />
     </div>
   </article>
+
+  <Lightbox slot="overlay" lang={lang} />
 </BaseLayout>
 
 <script is:inline src="/scripts/project-preview.js" defer></script>
@@ -171,17 +190,19 @@ const newestFirst = [...projects].sort((a, b) => b.year - a.year)
     display: grid;
     gap: 16px;
     margin: 0 0 24px 2.5rem;
-    max-width: var(--measure);
+    max-width: none;
   }
 
-  .projects__body :global(.figure) {
-    max-width: 420px;
+  .projects__cover {
+    cursor: zoom-in;
+    display: block;
   }
 
   .projects__summary {
     font-size: var(--text-note);
     line-height: 1.45;
     margin: 0;
+    max-width: var(--measure);
   }
 
   .projects__permalink {
@@ -219,5 +240,9 @@ const newestFirst = [...projects].sort((a, b) => b.year - a.year)
     }
   }
 
-
+  @media (max-width: 767.98px) {
+    .projects__body {
+      margin-left: 0;
+    }
+  }
 </style>

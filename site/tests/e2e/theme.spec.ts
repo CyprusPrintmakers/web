@@ -51,7 +51,13 @@ test.describe('theme', () => {
     await page.getByRole('button', { name: /dark mode/i }).click()
 
     const meta = await page.locator('meta[name="theme-color"]').getAttribute('content')
-    expect(meta).toBe('#0b0b0b')
+    expect(meta).toBe('#121212')
+
+    const icon = await page.locator('.theme-toggle__icon').boundingBox()
+    const control = await page.locator('[data-theme-toggle]').boundingBox()
+    expect(icon?.width ?? 0).toBeGreaterThanOrEqual(18)
+    expect(control?.width ?? 0).toBeGreaterThanOrEqual(44)
+    expect(control?.height ?? 0).toBeGreaterThanOrEqual(44)
 
     const filter = await page
       .locator('.header__mark')

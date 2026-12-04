@@ -1,4 +1,16 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+
+async function openTestLightbox(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const link = document.createElement('a')
+    link.href = '/favicon-32.png'
+    link.dataset.lightbox = ''
+    link.dataset.lightboxAlt = 'Test plate'
+    link.textContent = 'Open test image'
+    document.body.append(link)
+  })
+  await page.getByRole('link', { name: 'Open test image' }).click()
+}
 
 test.describe('projects index', () => {
   test('lists all projects newest first', async ({ page }) => {
@@ -53,6 +65,42 @@ test.describe('projects index', () => {
     const preview = page.locator('[data-project-preview]')
     await expect(preview).toHaveClass(/is-visible/)
     await expect(preview.locator('img')).toHaveAttribute('src', /.+/)
+  })
+
+  test('the expanded body uses the row width', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/projects')
+
+    const entry = page.locator('#project-printmaking-days-2019')
+    await entry.locator('summary').click()
+
+    const box = await entry.locator('.projects__body').boundingBox()
+    expect(box).not.toBeNull()
+    expect(box!.width).toBeGreaterThan(900)
+  })
+
+  test('an image opens in the lightbox and closes with Escape', async ({ page }) => {
+    await page.goto('/projects')
+
+    await openTestLightbox(page)
+    const dialog = page.locator('dialog[data-lightbox]')
+
+    await expect(dialog).toBeVisible()
+    await expect(dialog.locator('img')).toHaveAttribute('src', /favicon-32\.png/)
+
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+  })
+
+  test('the lightbox closes on a backdrop tap', async ({ page }) => {
+    await page.goto('/projects')
+
+    await openTestLightbox(page)
+    const dialog = page.locator('dialog[data-lightbox]')
+    await expect(dialog).toBeVisible()
+
+    await dialog.click({ position: { x: 4, y: 4 } })
+    await expect(dialog).toBeHidden()
   })
 
   test('greek index renders greek labels', async ({ page }) => {

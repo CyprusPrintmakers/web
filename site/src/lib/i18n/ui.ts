@@ -21,6 +21,10 @@ const en = {
   'a11y.skipToContent': 'Skip to content',
   'footer.privacy': 'Privacy policy',
 
+  'contact.visit': 'Visit',
+  'contact.hours': 'Hours',
+  'contact.write': 'Write',
+
 
   'members.heading': 'Members',
   'members.committee': 'Committee',
@@ -47,6 +51,9 @@ const en = {
 
   'news.heading': 'News',
   'news.related': 'Related project',
+  'news.empty': 'There is no news yet.',
+  'lightbox.label': 'Image preview',
+  'lightbox.close': 'Close',
 
   'membership.heading': 'Membership',
   'membership.support': 'Support us',
@@ -120,6 +127,10 @@ const el: Record<UIKey, string> = {
   'a11y.skipToContent': 'Μετάβαση στο περιεχόμενο',
   'footer.privacy': 'Πολιτική απορρήτου',
 
+  'contact.visit': 'Επίσκεψη',
+  'contact.hours': 'Ώρες',
+  'contact.write': 'Επικοινωνία',
+
 
   'members.heading': 'Μέλη',
   'members.committee': 'Επιτροπή',
@@ -146,6 +157,9 @@ const el: Record<UIKey, string> = {
 
   'news.heading': 'Νέα',
   'news.related': 'Σχετικό έργο',
+  'news.empty': 'Δεν υπάρχουν νέα ακόμη.',
+  'lightbox.label': 'Προεπισκόπηση εικόνας',
+  'lightbox.close': 'Κλείσιμο',
 
   'membership.heading': 'Συνδρομή',
   'membership.support': 'Υποστηρίξτε μας',

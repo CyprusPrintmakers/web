@@ -50,8 +50,16 @@ dd {
 
 html {
   background: var(--paper);
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+/* Older engines without scrollbar-gutter reserve the classic gutter instead. */
+@supports not (scrollbar-gutter: stable) {
+  html {
+    overflow-y: scroll;
+  }
 }
 
 body {

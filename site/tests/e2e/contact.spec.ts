@@ -38,4 +38,25 @@ test.describe('contact', () => {
     await expect(page.locator('form[action="/api/contact"]')).toHaveCount(1)
     await expect(page.locator('input[name="locale"]')).toHaveValue('el')
   })
+
+  test('the details are note-sized, labelled and ruled', async ({ page }) => {
+    await page.goto('/contact')
+
+    const columns = page.locator('.contact__col')
+    await expect(columns).toHaveCount(3)
+
+    for (let index = 0; index < 3; index += 1) {
+      const column = columns.nth(index)
+      await expect(column.locator('.contact__label')).toBeVisible()
+      expect(
+        await column.evaluate(element => parseFloat(getComputedStyle(element).borderTopWidth)),
+      ).toBe(1)
+    }
+
+    const sizes = await page
+      .locator('.contact__grid .t-note')
+      .evaluateAll(elements => elements.map(element => parseFloat(getComputedStyle(element).fontSize)))
+    expect(sizes.length).toBeGreaterThanOrEqual(3)
+    for (const size of sizes) expect(size).toBeLessThanOrEqual(20)
+  })
 })

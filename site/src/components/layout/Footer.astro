@@ -13,8 +13,8 @@ const name =
 const year = new Date().getFullYear()
 ---
 
-<footer class="footer shell">
-  <div class="footer__inner">
+<footer class="footer">
+  <div class="footer__inner shell">
     <p class="footer__line">{name} — {year}</p>
     <div class="footer__links">
       <a class="footer__privacy" href={localePath('/privacy', lang)}>{t('footer.privacy', lang)}</a>
@@ -23,10 +23,10 @@ const year = new Date().getFullYear()
 </footer>
 
 <style>
+  /* The rule is full-bleed; the text keeps the page frame. */
   .footer {
     border-top: var(--rule);
     margin-top: clamp(64px, 10vw, 160px);
-    padding-block: 24px;
   }
 
   .footer__inner {
@@ -35,6 +35,7 @@ const year = new Date().getFullYear()
     flex-wrap: wrap;
     gap: 16px;
     justify-content: space-between;
+    padding-block: 24px;
   }
 
   .footer__line {
