@@ -49,8 +49,10 @@ test.describe('contact', () => {
       const column = columns.nth(index)
       await expect(column.locator('.contact__label')).toBeVisible()
       expect(
-        await column.evaluate(element => parseFloat(getComputedStyle(element).borderTopWidth)),
-      ).toBe(1)
+        await column.evaluate(
+          element => getComputedStyle(element, '::before').maskImage,
+        ),
+      ).toContain('ink-rule.svg')
     }
 
     const sizes = await page

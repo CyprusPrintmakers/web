@@ -36,11 +36,11 @@ const { items, pages } = paginate(newestFirst, page, 10)
 
     {
       items.length === 0 ? (
-        <p class="news__empty t-body" data-reveal style="--reveal-delay: 80ms">
+        <p class="news__empty rule-blind-top t-body" data-reveal style="--reveal-delay: 80ms">
           {t('news.empty', lang)}
         </p>
       ) : (
-        <ul class="news__list">
+        <ul class="news__list rule-blind-top">
           {items.map((post, index) => {
             const excerpt = pickLocalized(post.excerpt, lang)
             const date = formatDate(post.publishedAt, lang)
@@ -48,7 +48,7 @@ const { items, pages } = paginate(newestFirst, page, 10)
 
             return (
               <li
-                class="news__item"
+                class="news__item rule-blind-edge"
                 data-post
                 data-reveal
                 style={`--reveal-delay: ${Math.min(index, 6) * 60}ms`}
@@ -106,7 +106,6 @@ const { items, pages } = paginate(newestFirst, page, 10)
   }
 
   .news__list {
-    border-top: var(--rule);
     display: grid;
     list-style: none;
     margin: 0;
@@ -114,14 +113,12 @@ const { items, pages } = paginate(newestFirst, page, 10)
   }
 
   .news__empty {
-    border-top: var(--rule);
     color: var(--muted-text);
     max-width: 40em;
     padding-top: 24px;
   }
 
   .news__item {
-    border-bottom: var(--rule);
     display: grid;
     gap: 8px;
     padding: 24px 0;

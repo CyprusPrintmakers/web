@@ -13,7 +13,7 @@ const name =
 const year = new Date().getFullYear()
 ---
 
-<footer class="footer">
+<footer class="footer rule-blind-top">
   <div class="footer__inner shell">
     <div class="footer__identity">
       <p class="footer__line">{name} — {year}</p>
@@ -32,9 +32,8 @@ const year = new Date().getFullYear()
 </footer>
 
 <style>
-  /* The rule is full-bleed; the text keeps the page frame. */
+  /* The blind rule is full-bleed; the text keeps the page frame. */
   .footer {
-    border-top: var(--rule);
     margin-top: clamp(64px, 10vw, 160px);
   }
 

@@ -26,6 +26,10 @@
 
   /* Rules */
   --rule: 1px solid var(--ink);
+  /* Blind emboss: a light and a dark edge, plus the irregular rule mask. */
+  --emboss-light: #fff;
+  --emboss-dark: rgb(0 0 0 / 0.28);
+  --rule-impression: url('/textures/ink-rule.svg');
 
   /* Layout */
   --step: 8px;
@@ -55,4 +59,6 @@
   --control: #2a2a2a;
   --plate: #fff;
   --paper-texture: url('/textures/paper-grain-dark.webp');
+  --emboss-light: rgb(255 255 255 / 0.16);
+  --emboss-dark: rgb(0 0 0 / 0.75);
 }

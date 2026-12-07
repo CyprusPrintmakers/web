@@ -48,7 +48,7 @@ const letters = [...groupByLetter(sorted, lang).keys()]
               const website = person.website?.trim()
 
               return (
-                <li>
+                <li class="rule-blind-top">
                   {website ? (
                     <a
                       href={website}
@@ -193,10 +193,6 @@ const letters = [...groupByLetter(sorted, lang).keys()]
     list-style: none;
     margin: 0;
     padding: 0;
-  }
-
-  .members__featured-list li {
-    border-top: var(--rule);
   }
 
   .members__featured-list a,

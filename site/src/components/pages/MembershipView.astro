@@ -48,7 +48,7 @@ const donationHref = `mailto:${email}?subject=${encodeURIComponent(
       )
     }
 
-    <section class="membership__details" aria-labelledby="membership-details-heading">
+    <section class="membership__details rule-blind-top" aria-labelledby="membership-details-heading">
       <h2 id="membership-details-heading" class="membership__label t-label">
         {t('membership.heading', lang)}
       </h2>
@@ -89,7 +89,7 @@ const donationHref = `mailto:${email}?subject=${encodeURIComponent(
       </a>
     </section>
 
-    <section class="membership__donation" id="donate" aria-labelledby="donation-heading">
+    <section class="membership__donation rule-blind-top" id="donate" aria-labelledby="donation-heading">
       <h2 id="donation-heading" class="t-title">{t('membership.support', lang)}</h2>
       {
         donation.text !== '' && (
@@ -129,7 +129,6 @@ const donationHref = `mailto:${email}?subject=${encodeURIComponent(
   }
 
   .membership__details {
-    border-top: var(--rule);
     margin-bottom: clamp(48px, 7vw, 80px);
     max-width: var(--measure);
     padding-top: clamp(20px, 3vw, 32px);
@@ -163,7 +162,6 @@ const donationHref = `mailto:${email}?subject=${encodeURIComponent(
   }
 
   .membership__donation {
-    border-top: var(--rule);
     margin-bottom: clamp(48px, 6vw, 96px);
     max-width: var(--measure);
     padding-top: clamp(20px, 3vw, 32px);
