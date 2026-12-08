@@ -3,7 +3,7 @@ import type { ContentKind, IntlRich, IntlValue, Translations } from './types'
 
 const REQUIRED_FIELDS: Record<ContentKind, readonly string[]> = {
   siteSettings: ['siteName'],
-  homePage: ['title', 'currentLabel', 'currentTitle'],
+  homePage: ['title', 'currentLabel'],
   aboutPage: ['headline', 'body', 'history'],
   contactPage: ['openingNote', 'officeHours'],
   membershipPage: ['intro', 'formIntro', 'privacyNote', 'bankDetails', 'donation'],

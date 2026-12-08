@@ -208,6 +208,8 @@ export async function getInkEffect(
 function normalizeProject(doc: Record<string, unknown>): Record<string, unknown> {
   return {
     ...doc,
+    // Older imports predate the field; a missing value must never mean "featured".
+    featured: doc.featured === true,
     venue: doc.venue ?? [],
     gallery: doc.gallery ?? [],
     participants: doc.participants ?? [],

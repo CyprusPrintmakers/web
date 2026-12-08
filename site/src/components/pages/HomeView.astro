@@ -33,17 +33,21 @@ const currentLabel = `${t('current', lang)}:`
 const currentTitle = featuredProject
   ? pickLocalized(featuredProject.title, lang).text
   : pickLocalized(home.currentTitle, lang).text
-const currentText = `${currentLabel} ${currentTitle} →`
 const currentHref = featuredProject
   ? localePath(`/projects/${featuredProject.slug}`, lang)
   : home.currentHref?.trim()
     ? localePath(home.currentHref, lang)
     : undefined
+const currentText =
+  currentTitle.trim() === ''
+    ? ''
+    : `${currentLabel} ${currentTitle}${currentHref ? ' →' : ''}`
 
 const newsText = featuredNews
   ? `${t('home.newsLabel', lang)}: ${pickLocalized(featuredNews.title, lang).text} →`
   : ''
 const newsHref = featuredNews ? localePath(`/news/${featuredNews.slug}`, lang) : undefined
+const showLinks = currentText !== '' || newsText !== ''
 ---
 
 <BaseLayout
@@ -84,24 +88,26 @@ const newsHref = featuredNews ? localePath(`/news/${featuredNews.slug}`, lang) :
       />
     </div>
 
-    <div class="home-cover__links">
-      <p class="home-cover__current">
-        {
-          currentHref ? (
-            <a href={currentHref}>{currentText}</a>
-          ) : (
-            <span>{currentText}</span>
-          )
-        }
-      </p>
-      {
-        newsHref && (
-          <p class="home-cover__news">
-            <a href={newsHref}>{newsText}</a>
-          </p>
-        )
-      }
-    </div>
+    {
+      showLinks && (
+        <div class="home-cover__links">
+          {currentText !== '' && (
+            <p class="home-cover__current">
+              {currentHref ? (
+                <a href={currentHref}>{currentText}</a>
+              ) : (
+                <span>{currentText}</span>
+              )}
+            </p>
+          )}
+          {newsHref && (
+            <p class="home-cover__news">
+              <a href={newsHref}>{newsText}</a>
+            </p>
+          )}
+        </div>
+      )
+    }
   </section>
 
   <HomeIntro slot="overlay" lang={lang} title={title.text} body={heroBody} />

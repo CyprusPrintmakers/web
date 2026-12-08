@@ -110,6 +110,7 @@ describe('content import seeds', () => {
 
     expect(seeds).toHaveLength(3)
     expect(new Set(seeds.map(seed => seed.doc._id)).size).toBe(3)
+    expect(seeds[0].doc.featured).toBe(false)
     expect(seeds[0].coverFile).toBe('wix-archive/rescrape/projects/2019.jpg')
     expect(seeds[1].coverFile).toBeUndefined()
     expect(seeds[0].doc.title).toEqual([

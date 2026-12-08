@@ -989,28 +989,18 @@
             "level": "error",
             "rules": [
               {
-                "flag": "presence",
-                "constraint": "required"
+                "flag": "custom"
               }
             ]
           }
         ],
+        "description": "Optional. Shown only when no project is featured; leave empty to hide the CURRENT line.",
         "name": "currentTitle",
         "type": "internationalizedArrayString",
         "title": "Current title"
       },
       {
-        "validation": [
-          {
-            "level": "error",
-            "rules": [
-              {
-                "flag": "presence",
-                "constraint": "required"
-              }
-            ]
-          }
-        ],
+        "description": "Optional. Link for the manual current title; leave empty for plain text.",
         "name": "currentHref",
         "type": "string",
         "title": "Current link"

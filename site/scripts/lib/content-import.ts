@@ -133,6 +133,7 @@ export function buildProjectSeeds(
           body: intlRich(paragraphs),
           venue: intlString(venueOf(paragraphs)),
           year,
+          featured: false,
           gallery: [],
           participants: [],
           dates: {},

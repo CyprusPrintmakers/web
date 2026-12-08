@@ -179,13 +179,15 @@ export default [
         name: 'currentTitle',
         title: 'Current title',
         type: 'internationalizedArrayString',
-        validation: Rule => Rule.required(),
+        description:
+          'Optional. Shown only when no project is featured; leave empty to hide the CURRENT line.',
       }),
       defineField({
         name: 'currentHref',
         title: 'Current link',
         type: 'string',
-        validation: Rule => Rule.required(),
+        description:
+          'Optional. Link for the manual current title; leave empty for plain text.',
       }),
       defineField({
         name: 'heroBody',

@@ -85,8 +85,8 @@ export type SiteSettings = Entity & {
 export type HomePage = Entity & {
   title: IntlValue[]
   currentLabel: IntlValue[]
-  currentTitle: IntlValue[]
-  currentHref: string
+  currentTitle?: IntlValue[]
+  currentHref?: string
   heroBody?: IntlValue[]
   coverImage?: ImageDoc
   seo: Seo
