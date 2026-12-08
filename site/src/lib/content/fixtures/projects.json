@@ -3,6 +3,7 @@
     "_id": "project-printmaking-days-2019",
     "slug": "printmaking-days-2019",
     "year": 2019,
+    "featured": true,
     "dates": { "start": "2019-06-14", "end": "2019-06-23" },
     "participants": [
       "Maria Georgiou",

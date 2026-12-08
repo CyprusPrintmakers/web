@@ -31,18 +31,6 @@ describe('content loader', () => {
     await expect(getInkEffect({ CONTENT_SOURCE: 'fixtures' })).resolves.toBe(true)
   })
 
-  it('tolerates a home page without a manual current', async () => {
-    const fixtures = await loadFixtures()
-    const loadWithoutCurrent = createContentLoader(async () => ({
-      ...fixtures,
-      home: { ...fixtures.home, currentTitle: undefined, currentHref: undefined },
-    }))
-
-    const content = await loadWithoutCurrent()
-    expect(content.home.currentTitle).toBeUndefined()
-    expect(content.home.currentHref).toBeUndefined()
-  })
-
   it('has the fixture inventory later tasks depend on', async () => {
     const content = await load()
 
@@ -55,7 +43,9 @@ describe('content loader', () => {
 
     expect(content.projects).toHaveLength(3)
     expect(content.projects.map(project => project.year)).toEqual([2019, 2017, 2009])
-    expect(content.projects.every(project => project.featured === false)).toBe(true)
+    expect(
+      content.projects.filter(project => project.featured).map(project => project.slug),
+    ).toEqual(['printmaking-days-2019'])
     const project2019 = content.projects.find(
       project => project.slug === 'printmaking-days-2019',
     )

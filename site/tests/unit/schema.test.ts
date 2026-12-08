@@ -119,8 +119,6 @@ describe('sanity schema', () => {
     const translations = computeTranslations(
       {
         title: [{ language: 'en', value: 'CYPRUS PRINTMAKERS ASSOCIATION' }],
-        currentLabel: [{ language: 'en', value: 'CURRENT' }],
-        currentTitle: [{ language: 'en', value: 'Exhibition' }],
       },
       'homePage',
     )

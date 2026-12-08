@@ -14,8 +14,6 @@ const PREVIEW_SELECT: Record<ContentKind, Record<string, string>> = {
   siteSettings: { siteName: 'siteName' },
   homePage: {
     title: 'title',
-    currentLabel: 'currentLabel',
-    currentTitle: 'currentTitle',
   },
   aboutPage: { headline: 'headline', body: 'body', history: 'history' },
   contactPage: { openingNote: 'openingNote', officeHours: 'officeHours' },
@@ -168,26 +166,6 @@ export default [
         title: 'Title',
         type: 'internationalizedArrayString',
         validation: Rule => Rule.required(),
-      }),
-      defineField({
-        name: 'currentLabel',
-        title: 'Current label',
-        type: 'internationalizedArrayString',
-        validation: Rule => Rule.required(),
-      }),
-      defineField({
-        name: 'currentTitle',
-        title: 'Current title',
-        type: 'internationalizedArrayString',
-        description:
-          'Optional. Shown only when no project is featured; leave empty to hide the CURRENT line.',
-      }),
-      defineField({
-        name: 'currentHref',
-        title: 'Current link',
-        type: 'string',
-        description:
-          'Optional. Link for the manual current title; leave empty for plain text.',
       }),
       defineField({
         name: 'heroBody',

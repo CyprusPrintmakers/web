@@ -167,23 +167,6 @@ await withWebhookPaused(projectId, token, async () => {
   for (const document of documents) transaction.createOrReplace(document)
   for (const id of SAMPLE_DOCUMENT_IDS) transaction.delete(id)
 
-  if (projectSeeds.length > 0) {
-    const current = projectSeeds.find(seed => seed.doc.year === 2019) ?? projectSeeds[0]
-    transaction.patch('homePage', patch =>
-      patch.set({
-        currentTitle: [
-          {
-            _key: 'en',
-            _type: 'internationalizedArrayStringValue',
-            language: 'en',
-            value: (current.doc.title as Array<{ value: string }>)[0]?.value ?? 'Current project',
-          },
-        ],
-        currentHref: `/projects/${(current.doc.slug as { current: string }).current}`,
-      }),
-    )
-  }
-
   await transaction.commit()
   console.log(
     `imported ${projectSeeds.length} projects, ${memberSeeds.length} members, ${committeeSeeds.length} committee entries; removed sample documents`,

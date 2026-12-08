@@ -29,19 +29,16 @@ const featuredNews = [...news]
   .filter(post => post.featured)
   .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0]
 
-const currentLabel = `${t('current', lang)}:`
 const currentTitle = featuredProject
   ? pickLocalized(featuredProject.title, lang).text
-  : pickLocalized(home.currentTitle, lang).text
+  : ''
 const currentHref = featuredProject
   ? localePath(`/projects/${featuredProject.slug}`, lang)
-  : home.currentHref?.trim()
-    ? localePath(home.currentHref, lang)
-    : undefined
+  : undefined
 const currentText =
   currentTitle.trim() === ''
     ? ''
-    : `${currentLabel} ${currentTitle}${currentHref ? ' →' : ''}`
+    : `${t('current', lang)}: ${currentTitle}${currentHref ? ' →' : ''}`
 
 const newsText = featuredNews
   ? `${t('home.newsLabel', lang)}: ${pickLocalized(featuredNews.title, lang).text} →`
