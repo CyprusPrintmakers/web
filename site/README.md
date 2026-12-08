@@ -12,7 +12,7 @@ npm run test           # vitest unit tests
 npm run test:e2e       # playwright (auto-starts a fixture dev server)
 ```
 
-Node `>=22.23.4 <23`. npm only.
+Node `24.x` (see `.nvmrc`). npm only.
 
 ## Environment
 
@@ -52,7 +52,9 @@ Weekly: `npx sanity dataset export production backup-$(date +%F).tar.gz` — kee
 
 ## Deploy
 
-Vercel project root is this `site/` directory, framework Astro, Node 22.x.
+Vercel project root is this `site/` directory, framework Astro, Node 24.x.
+Node 24 matches the `@astrojs/vercel` function runtime; Node 26 builds, but the
+adapter currently falls back to 24 for Serverless Functions.
 Production canonical origin is `https://cyprintmakers.com`; `www` redirects to
 the apex at Vercel. The remaining cutover steps owned by the deploy account
 (production env, webhook, Resend sender) are tracked in
