@@ -146,7 +146,7 @@ export default [
         title: 'Home ink effect',
         type: 'boolean',
         description:
-          'Show the interactive ink layer over the home title. Publish this document — the site reads the value on the next home-page load, so no rebuild is needed.',
+          'Show the interactive ink layer over the home title. Publish this document — the site reads the value on the next home-page load, so no rebuild is needed. Liquid-effect attribution: https://mofu-dev.com/en/blog/fluid-foundation/',
         initialValue: true,
       }),
     ],
