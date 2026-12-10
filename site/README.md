@@ -7,9 +7,11 @@ Bilingual (English/Greek) Astro 7 static site with Sanity CMS, deployed to Verce
 ```bash
 npm install
 npm run dev            # http://localhost:4321
-npm run build          # fixture build, no env needed
+npm run build          # production build: Studio + sitemap manifest + Astro
+npm run build:fixtures # fixture build, no env needed
+npm run sitemap:manifest # regenerate .sitemap.json; the build scripts run this
 npm run test           # vitest unit tests
-npm run test:e2e       # playwright (auto-starts a fixture dev server)
+npm run test:e2e       # playwright; run a build first for the sitemap assertions
 ```
 
 Node `24.x` (see `.nvmrc`). npm only.

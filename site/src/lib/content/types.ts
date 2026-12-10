@@ -70,6 +70,7 @@ export type ProcessStep = {
 type Entity = {
   _id: string
   slug: string
+  _updatedAt?: string
   translations: Translations
 }
 
@@ -122,6 +123,7 @@ export type MemberStatus = 'active' | 'alumni'
 
 export type Member = {
   _id: string
+  _updatedAt?: string
   translations: Translations
   name: IntlValue[]
   website?: string

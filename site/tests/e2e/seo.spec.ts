@@ -33,13 +33,77 @@ test.describe('seo surface', () => {
     await expect(page.locator('article a[href="/el"]')).toBeVisible()
   })
 
-  test('the built sitemap includes greek alternates and skips the 404', async () => {
-    // The sitemap is a build-time artefact, so read it from the last build
+  test('the built sitemap carries x-default and agrees with noindex pages', () => {
+    // The sitemap and pages are build-time artefacts, so read the last build
     // output rather than the dev server.
-    const xml = readFileSync(new URL('../../dist/client/sitemap-0.xml', import.meta.url), 'utf8')
+    const xml = readFileSync(
+      new URL('../../dist/client/sitemap-0.xml', import.meta.url),
+      'utf8',
+    )
+    const index = readFileSync(
+      new URL('../../dist/client/sitemap-index.xml', import.meta.url),
+      'utf8',
+    )
+    const blocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1])
+    const locs = new Set(
+      blocks
+        .map(block => block.match(/<loc>([^<]+)<\/loc>/)?.[1])
+        .filter((loc): loc is string => Boolean(loc)),
+    )
 
-    expect(xml).toContain('/el/about')
-    expect(xml).not.toContain('404')
+    expect(index).toContain('sitemap-0.xml')
+    expect(locs.size).toBeGreaterThan(0)
+    expect(xml).not.toContain('/404')
+    expect(xml).not.toContain('/admin')
+    expect(xml).not.toContain('/el/privacy/')
+    expect(locs.has('https://cyprintmakers.com/privacy/')).toBe(true)
+    expect(locs.has('https://cyprintmakers.com/el/privacy/')).toBe(false)
+
+    for (const block of blocks) {
+      const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1]
+      expect(loc).toBeTruthy()
+
+      const links = [...block.matchAll(/<xhtml:link\s+([^>]+?)\/?>/g)].map(match => {
+        const attrs: Record<string, string> = {}
+        for (const pair of match[1].matchAll(/([\w:-]+)="([^"]*)"/g)) {
+          attrs[pair[1]] = pair[2]
+        }
+        return { lang: attrs.hreflang, href: attrs.href }
+      })
+
+      const english = links.find(link => link.lang === 'en-GB')
+      const xDefault = links.find(link => link.lang === 'x-default')
+      expect(english, `${loc} must carry en-GB`).toBeTruthy()
+      expect(xDefault, `${loc} must carry x-default`).toBeTruthy()
+      expect(xDefault?.href).toBe(english?.href)
+
+      for (const link of links) {
+        if (link.lang === 'el-CY') {
+          expect(locs.has(link.href), `${loc} links to missing ${link.href}`).toBe(true)
+        }
+      }
+
+      const path = new URL(loc!).pathname
+      const page = readFileSync(
+        new URL(`../../dist/client${path}index.html`, import.meta.url),
+        'utf8',
+      )
+      expect(page, `${loc} must not be noindex`).not.toMatch(
+        /<meta name="robots" content="[^"]*noindex/,
+      )
+    }
+
+    const greekPrivacy = readFileSync(
+      new URL('../../dist/client/el/privacy/index.html', import.meta.url),
+      'utf8',
+    )
+    expect(greekPrivacy).toMatch(/<meta name="robots" content="noindex,nofollow"/)
+
+    const admin = readFileSync(
+      new URL('../../.vercel/output/static/admin/index.html', import.meta.url),
+      'utf8',
+    )
+    expect(admin).toMatch(/<meta name="robots" content="noindex,nofollow"/)
   })
 
   test('robots.txt allows crawlers with a sitemap pointer outside staging', async ({

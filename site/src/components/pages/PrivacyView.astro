@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { localePath, type Locale } from '../../lib/i18n/locales'
+import { PRIVACY_EFFECTIVE_LABEL } from '../../lib/privacy'
 import { t } from '../../lib/i18n/ui'
 
 interface Props {
@@ -24,7 +25,11 @@ const description = english
 >
   <article class="privacy">
     <h1 class="privacy__title t-display">{title}</h1>
-    <p class="privacy__updated t-small">{english ? 'Ισχύει από 5 Νοεμβρίου 2026' : 'Effective 5 November 2026'}</p>
+    <p class="privacy__updated t-small">
+      {english
+        ? `Ισχύει από ${PRIVACY_EFFECTIVE_LABEL.el}`
+        : `Effective ${PRIVACY_EFFECTIVE_LABEL.en}`}
+    </p>
 
     {
       english && (

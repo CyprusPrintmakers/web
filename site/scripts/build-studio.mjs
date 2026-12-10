@@ -26,9 +26,15 @@ execFileSync('npx', ['sanity', 'build', output, '--yes'], {
 // Studio entry and assets into the Astro public folder so `/admin` serves it.
 await mkdir(publicAdmin, { recursive: true })
 const html = await readFile(`${output}/index.html`, 'utf8')
+const robots = '<meta name="robots" content="noindex,nofollow">'
+const withoutRobots = html.replace(/<meta[^>]+name=["']robots["'][^>]*>/gi, '')
+const withRobots = withoutRobots.replace(
+  /<head(\s[^>]*)?>/i,
+  match => `${match}${robots}`,
+)
 await writeFile(
   `${publicAdmin}/index.html`,
-  html.replaceAll('="/static/', '="/admin/static/'),
+  withRobots.replaceAll('="/static/', '="/admin/static/'),
 )
 await cp(`${output}/static`, `${publicAdmin}/static`, { recursive: true })
 await cp(`${output}/vendor`, `${publicAdmin}/vendor`, { recursive: true }).catch(() => {})
