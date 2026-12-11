@@ -6,6 +6,7 @@ import Rule from '../ui/Rule.astro'
 import { getContent } from '../../lib/content/source'
 import type { Locale } from '../../lib/i18n/locales'
 import { pickLocalized, pickRich } from '../../lib/i18n/localized'
+import { t } from '../../lib/i18n/ui'
 import { isFullyTranslated } from '../../lib/content/translation'
 
 interface Props {
@@ -29,7 +30,7 @@ const headings = {
   lang={lang}
   noindex={noindex}
   title={about.seo.title ?? pickLocalized(about.headline, lang).text}
-  description={about.seo.description ?? ''}
+  description={t('about.description', lang)}
   alternates={{ en: '/about', el: '/el/about' }}
 >
   <article class="about">

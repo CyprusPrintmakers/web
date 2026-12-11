@@ -12,6 +12,12 @@ const en = {
   'home.newsLabel': 'NEWS',
 
   'home.skip': 'Skip intro',
+  'home.description':
+    'Cyprus Printmakers Association in Nicosia — member artists, workshops, exhibitions and a projects archive.',
+  'about.description':
+    'The Cyprus Printmakers Association and its Model Printmaking Workshop in Nicosia: history, partners and committee.',
+  'contact.description':
+    'Find the Cyprus Printmakers Association in Pallouriotissa, Nicosia — address, opening hours, phone and email.',
 
   'language.en': 'EN',
   'language.el': 'ΕΛ',
@@ -35,10 +41,14 @@ const en = {
   'members.countOne': '{n} member',
   'members.countMany': '{n} members',
   'members.directory': 'All members',
+  'members.description':
+    'Explore the Cyprus Printmakers Association directory of printmakers based across Cyprus.',
   'members.featured': 'Featured members',
   'members.website': 'Website',
 
   'projects.heading': 'Projects',
+  'projects.description':
+    'Explore Printmaking Days and other Cyprus Printmakers Association projects, workshops and exhibitions.',
   'projects.indexLabel': 'Index',
   'projects.nameLabel': 'Name',
   'projects.yearLabel': 'Year',
@@ -52,12 +62,16 @@ const en = {
   'projects.links': 'Links',
 
   'news.heading': 'News',
+  'news.description':
+    'Association announcements, workshop news and event updates from the Cyprus Printmakers Association.',
   'news.related': 'Related project',
   'news.empty': 'There is no news yet.',
   'lightbox.label': 'Image preview',
   'lightbox.close': 'Close',
 
   'membership.heading': 'Membership',
+  'membership.description':
+    'Become a Cyprus Printmakers Association member: individual, group and corporate membership supporting exhibitions and workshops.',
   'membership.support': 'Support us',
   'membership.annualFee': 'Annual membership',
   'membership.perYear': 'per year',
@@ -102,6 +116,8 @@ const en = {
   'form.errors.cvUnsupported': 'Your CV must be a PDF, DOC or DOCX file.',
 
   'notFound.heading': '404 — Page not found',
+  'privacy.description':
+    'How the Cyprus Printmakers Association handles personal data collected through its website, including membership enquiries.',
   'notFound.body': 'The page you are looking for does not exist or has moved.',
   'notFound.home': 'Back to the home page',
 } as const
@@ -120,6 +136,12 @@ const el: Record<UIKey, string> = {
   'home.newsLabel': 'ΝΕΑ',
 
   'home.skip': 'Παράλειψη',
+  'home.description':
+    'Ο Σύλλογος Χαρακτών Κύπρου στη Λευκωσία — μέλη, εργαστήρια, εκθέσεις και αρχείο έργων.',
+  'about.description':
+    'Ο Σύλλογος Χαρακτών Κύπρου και το Πρότυπο Εργαστήριο Χαρακτικής στη Λευκωσία: ιστορία, συνεργάτες και εκτελεστική επιτροπή.',
+  'contact.description':
+    'Βρείτε τον Σύλλογο Χαρακτών Κύπρου στην Παλλουριώτισσα, Λευκωσία — διεύθυνση, ώρες λειτουργίας, τηλέφωνο και email.',
 
   'language.en': 'EN',
   'language.el': 'ΕΛ',
@@ -143,10 +165,14 @@ const el: Record<UIKey, string> = {
   'members.countOne': '{n} μέλος',
   'members.countMany': '{n} μέλη',
   'members.directory': 'Όλα τα μέλη',
+  'members.description':
+    'Περιηγηθείτε στον κατάλογο μελών του Συλλόγου Χαρακτών Κύπρου και βρείτε καλλιτέχνες της χαρακτικής σε ολόκληρη την Κύπρο.',
   'members.featured': 'Επιλεγμένα μέλη',
   'members.website': 'Ιστοσελίδα',
 
   'projects.heading': 'Έργα',
+  'projects.description':
+    'Δείτε τις Ημέρες Χαρακτικής και άλλα έργα, εργαστήρια και εκθέσεις του Συλλόγου Χαρακτών Κύπρου.',
   'projects.indexLabel': 'Αρ.',
   'projects.nameLabel': 'Έργο',
   'projects.yearLabel': 'Έτος',
@@ -160,12 +186,16 @@ const el: Record<UIKey, string> = {
   'projects.links': 'Σύνδεσμοι',
 
   'news.heading': 'Νέα',
+  'news.description':
+    'Ανακοινώσεις και νέα για εργαστήρια και εκδηλώσεις από τον Σύλλογο Χαρακτών Κύπρου.',
   'news.related': 'Σχετικό έργο',
   'news.empty': 'Δεν υπάρχουν νέα ακόμη.',
   'lightbox.label': 'Προεπισκόπηση εικόνας',
   'lightbox.close': 'Κλείσιμο',
 
   'membership.heading': 'Συνδρομή',
+  'membership.description':
+    'Γίνετε μέλος του Συλλόγου Χαρακτών Κύπρου: ατομική, ομαδική και εταιρική συνδρομή που στηρίζει εκθέσεις και εργαστήρια.',
   'membership.support': 'Υποστηρίξτε μας',
   'membership.annualFee': 'Ετήσια συνδρομή',
   'membership.perYear': 'ετησίως',
@@ -210,6 +240,8 @@ const el: Record<UIKey, string> = {
   'form.errors.cvUnsupported': 'Το βιογραφικό πρέπει να είναι αρχείο PDF, DOC ή DOCX.',
 
   'notFound.heading': '404 — Η σελίδα δεν βρέθηκε',
+  'privacy.description':
+    'Πώς ο Σύλλογος Χαρακτών Κύπρου διαχειρίζεται τα προσωπικά δεδομένα που συλλέγονται μέσω της ιστοσελίδας του.',
   'notFound.body': 'Η σελίδα που αναζητάτε δεν υπάρχει ή έχει μετακινηθεί.',
   'notFound.home': 'Επιστροφή στην αρχική σελίδα',
 }

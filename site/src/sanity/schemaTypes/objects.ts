@@ -47,7 +47,14 @@ export default [
     type: 'object',
     fields: [
       defineField({ name: 'title', title: 'Meta title', type: 'string' }),
-      defineField({ name: 'description', title: 'Meta description', type: 'text', rows: 2 }),
+      defineField({
+        name: 'description',
+        title: 'Meta description',
+        type: 'text',
+        rows: 2,
+        description:
+          'The home, about, contact and membership pages use built-in descriptions, so this field is currently unused on those pages.',
+      }),
       defineField({ name: 'image', title: 'Social card image', type: 'altImage' }),
     ],
   }),

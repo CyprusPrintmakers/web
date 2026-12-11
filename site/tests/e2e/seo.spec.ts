@@ -125,6 +125,54 @@ test.describe('seo surface', () => {
     )
   })
 
+  test('pages carry the approved meta descriptions in both locales', async ({ page }) => {
+    const cases: Array<{ path: string; description: string }> = [
+      {
+        path: '/',
+        description:
+          'Cyprus Printmakers Association in Nicosia — member artists, workshops, exhibitions and a projects archive.',
+      },
+      {
+        path: '/about',
+        description:
+          'The Cyprus Printmakers Association and its Model Printmaking Workshop in Nicosia: history, partners and committee.',
+      },
+      {
+        path: '/members',
+        description:
+          'Explore the Cyprus Printmakers Association directory of printmakers based across Cyprus.',
+      },
+      {
+        path: '/projects',
+        description:
+          'Explore Printmaking Days and other Cyprus Printmakers Association projects, workshops and exhibitions.',
+      },
+      {
+        path: '/el/',
+        description:
+          'Ο Σύλλογος Χαρακτών Κύπρου στη Λευκωσία — μέλη, εργαστήρια, εκθέσεις και αρχείο έργων.',
+      },
+      {
+        path: '/el/projects',
+        description:
+          'Δείτε τις Ημέρες Χαρακτικής και άλλα έργα, εργαστήρια και εκθέσεις του Συλλόγου Χαρακτών Κύπρου.',
+      },
+    ]
+
+    for (const { path, description } of cases) {
+      await page.goto(path)
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+        'content',
+        description,
+      )
+      await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
+        'content',
+        description,
+      )
+      expect(description).not.toMatch(/\b(19|20)\d\d\b/)
+    }
+  })
+
   test('indexable pages declare index and follow', async ({ page }) => {
     await page.goto('/about')
 

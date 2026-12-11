@@ -347,6 +347,7 @@
       },
       {
         "rows": 2,
+        "description": "The home, about, contact and membership pages use built-in descriptions, so this field is currently unused on those pages.",
         "name": "description",
         "type": "text",
         "title": "Meta description"

@@ -11,9 +11,7 @@ interface Props {
 const { lang } = Astro.props
 const english = lang === 'el'
 const title = english ? 'Πολιτική απορρήτου' : 'Privacy policy'
-const description = english
-  ? 'Πώς ο Σύλλογος Χαρακτών Κύπρου χειρίζεται τα προσωπικά δεδομένα.'
-  : 'How Cyprus Printmakers Association handles personal data.'
+const description = t('privacy.description', lang)
 ---
 
 <BaseLayout

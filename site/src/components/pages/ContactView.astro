@@ -26,7 +26,7 @@ const mapLabel = lang === 'en' ? 'Open in Google Maps' : 'Άνοιγμα στο�
 <BaseLayout
   lang={lang}
   title={contact.seo.title ?? t('nav.contact', lang)}
-  description={contact.seo.description ?? ''}
+  description={t('contact.description', lang)}
   alternates={{ en: '/contact', el: '/el/contact' }}
 >
   <article class="contact">

@@ -50,7 +50,7 @@ const showLinks = currentText !== '' || newsText !== ''
 <BaseLayout
   lang={lang}
   title={home.seo.title ?? title.text}
-  description={home.seo.description ?? ''}
+  description={t('home.description', lang)}
   alternates={{ en: '/', el: '/el' }}
   homeHero={true}
 >
