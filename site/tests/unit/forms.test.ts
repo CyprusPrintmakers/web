@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { wantsJson, validateContact, validateMembership } from '../../src/lib/forms/validate'
 import type { FormInput } from '../../src/lib/forms/validate'
-import { submitMembership } from '../../src/lib/forms/submit'
+import { parseRecipients, submitContact, submitMembership } from '../../src/lib/forms/submit'
 import type { Mail } from '../../src/lib/forms/email'
 
 const cv = (size: number, type = 'application/pdf', name = 'cv.pdf') => ({
@@ -23,6 +23,10 @@ const greekForm: FormInput = {
   name: 'Μαρία Γεωργίου',
   cv: cv(1000, 'application/pdf', 'cv.pdf'),
 }
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+})
 
 describe('wantsJson', () => {
   it('detects a JSON-preferring accept header', () => {
@@ -179,6 +183,39 @@ describe('submitMembership', () => {
     expect(calls).toBe(2)
   })
 
+  it('sends the committee mail to every configured membership recipient', async () => {
+    const sent: Mail[] = []
+    const result = await submitMembership({
+      send: async mail => {
+        sent.push(mail)
+      },
+      now: Date.now(),
+      input: valid,
+      lang: 'en',
+      to: 'efklides@gmail.com, panayiotis_an@hotmail.com',
+    })
+
+    expect(result.ok).toBe(true)
+    expect(sent[0].to).toEqual(['efklides@gmail.com', 'panayiotis_an@hotmail.com'])
+    expect(sent[1].to).toBe('maria@example.com')
+  })
+
+  it('reads multiple membership recipients from the environment', async () => {
+    vi.stubEnv('MEMBERSHIP_TO_EMAIL', 'one@example.com; two@example.com')
+    const sent: Mail[] = []
+    const result = await submitMembership({
+      send: async mail => {
+        sent.push(mail)
+      },
+      now: Date.now(),
+      input: valid,
+      lang: 'en',
+    })
+
+    expect(result.ok).toBe(true)
+    expect(sent[0].to).toEqual(['one@example.com', 'two@example.com'])
+  })
+
   it('propagates a committee delivery failure', async () => {
     await expect(
       submitMembership({
@@ -205,5 +242,37 @@ describe('submitMembership', () => {
 
     expect(result.ok).toBe(false)
     expect(sent).toHaveLength(0)
+  })
+})
+
+describe('contact recipients', () => {
+  it('sends contact mail to every configured recipient', async () => {
+    vi.stubEnv('CONTACT_TO_EMAIL', 'efklides@gmail.com,panayiotis_an@hotmail.com')
+    const sent: Mail[] = []
+    const result = await submitContact({
+      send: async mail => {
+        sent.push(mail)
+      },
+      now: Date.now(),
+      input: {
+        name: 'Maria',
+        email: 'maria@example.com',
+        message: 'Hello',
+        consent: false,
+      },
+      lang: 'en',
+    })
+
+    expect(result.ok).toBe(true)
+    expect(sent[0].to).toEqual(['efklides@gmail.com', 'panayiotis_an@hotmail.com'])
+    expect(sent[1].to).toBe('maria@example.com')
+  })
+
+  it('parses comma and semicolon separated recipient lists', () => {
+    expect(parseRecipients(' a@example.com , b@example.com ; ')).toEqual([
+      'a@example.com',
+      'b@example.com',
+    ])
+    expect(parseRecipients(undefined)).toEqual([])
   })
 })

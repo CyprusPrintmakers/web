@@ -17,9 +17,15 @@ const { lang } = Astro.props
 const { membership, settings } = await getContent()
 const noindex = lang === 'el' && !isFullyTranslated(membership, 'membershipPage', 'el')
 const intro = pickLocalized(membership.intro, lang)
-const bankDetails = pickLocalized(membership.bankDetails, lang)
 const donation = pickLocalized(membership.donation, lang)
 const fee = membership.fee?.trim() || '€60'
+const bankRows = [
+  { label: t('membership.bankAccountName', lang), value: 'KYPRIOI XARAKTES' },
+  { label: t('membership.bankBank', lang), value: 'Eurobank Limited' },
+  { label: t('membership.bankIban', lang), value: 'CY24 0050 0181 0001 8101 9117 7301' },
+  { label: t('membership.bankSwift', lang), value: 'HEBACY2N' },
+  { label: t('membership.bankCurrency', lang), value: 'EUR' },
+]
 const email = settings.contact.email
 const donationHref = `mailto:${email}?subject=${encodeURIComponent(
   lang === 'en' ? 'One-off donation' : 'Εφάπαξ δωρεά',
@@ -57,13 +63,21 @@ const donationHref = `mailto:${email}?subject=${encodeURIComponent(
         <strong>{fee}</strong>
         <span class="t-note">{t('membership.perYear', lang)}</span>
       </p>
-      {
-        bankDetails.text !== '' && (
-          <p class="membership__bank t-body" lang={bankDetails.isFallback ? 'en' : lang}>
-            {bankDetails.text}
-          </p>
-        )
-      }
+      <div class="membership__bank">
+        <h3 class="membership__bank-heading t-label">
+          {t('membership.bankDetails', lang)}
+        </h3>
+        <dl class="membership__bank-list">
+          {
+            bankRows.map(row => (
+              <div class="membership__bank-row">
+                <dt class="t-note">{row.label}</dt>
+                <dd class="t-body">{row.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
       <a class="membership__email t-small" href={`mailto:${email}`}>
         {email} <span aria-hidden="true">→</span>
       </a>
@@ -149,7 +163,39 @@ const donationHref = `mailto:${email}?subject=${encodeURIComponent(
   }
 
   .membership__bank {
-    margin: 0 0 12px;
+    margin: 0 0 16px;
+  }
+
+  .membership__bank-heading {
+    margin: 0 0 8px;
+  }
+
+  .membership__bank-list {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .membership__bank-row {
+    display: grid;
+    gap: 2px 16px;
+    grid-template-columns: minmax(7em, 10em) 1fr;
+  }
+
+  .membership__bank-row dt {
+    color: var(--muted-text);
+  }
+
+  .membership__bank-row dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 480px) {
+    .membership__bank-row {
+      gap: 0;
+      grid-template-columns: 1fr;
+    }
   }
 
   .membership__email {

@@ -1,4 +1,4 @@
-import { buildContactMail, buildMembershipMails, type Mail } from './email'
+import { buildContactMail, buildMembershipMails, type Mail, type MailRecipients } from './email'
 import { validateContact, validateMembership, type FormInput, type Result } from './validate'
 import type { Locale } from '../i18n/locales'
 
@@ -10,8 +10,8 @@ export type SubmitDeps = {
   input: FormInput
   lang: Locale
   cvBase64?: string
-  /** Committee inbox; defaults to $MEMBERSHIP_TO_EMAIL / $CONTACT_TO_EMAIL. */
-  to?: string
+  /** Committee recipients; defaults to the comma-separated $MEMBERSHIP_TO_EMAIL / $CONTACT_TO_EMAIL. */
+  to?: MailRecipients
 }
 
 /**
@@ -32,13 +32,22 @@ async function deliver(send: Mailer, mails: Mail[]): Promise<void> {
   }
 }
 
-function committeeInbox(deps: SubmitDeps, kind: 'membership' | 'contact'): string {
-  if (deps.to !== undefined) return deps.to
+export function parseRecipients(value: string | undefined): string[] {
+  return (value ?? '')
+    .split(/[,;]/)
+    .map(entry => entry.trim())
+    .filter(Boolean)
+}
+
+function committeeInbox(deps: SubmitDeps, kind: 'membership' | 'contact'): MailRecipients {
+  if (deps.to !== undefined) {
+    return typeof deps.to === 'string' ? parseRecipients(deps.to) : deps.to
+  }
   const env =
     kind === 'membership'
       ? process.env.MEMBERSHIP_TO_EMAIL
       : process.env.CONTACT_TO_EMAIL
-  return env ?? ''
+  return parseRecipients(env)
 }
 
 export async function submitMembership(deps: SubmitDeps): Promise<Result> {

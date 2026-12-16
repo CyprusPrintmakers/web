@@ -30,11 +30,17 @@ test.describe('membership', () => {
 })
 
 test.describe('membership details and donation', () => {
-  test('shows the annual fee, pending bank details and one-off donation', async ({ page }) => {
+  test('shows the annual fee, bank details and one-off donation', async ({ page }) => {
     await page.goto('/membership')
 
     await expect(page.locator('.membership__fee strong')).toHaveText('€60')
-    await expect(page.getByText(/bank transfer details/i)).toBeVisible()
+    const bank = page.locator('.membership__bank')
+    await expect(bank.getByRole('heading', { name: 'Bank transfer details' })).toBeVisible()
+    await expect(bank.getByText('KYPRIOI XARAKTES')).toBeVisible()
+    await expect(bank.getByText('Eurobank Limited')).toBeVisible()
+    await expect(bank.getByText('CY24 0050 0181 0001 8101 9117 7301')).toBeVisible()
+    await expect(bank.getByText('HEBACY2N')).toBeVisible()
+    await expect(bank.getByText('EUR', { exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Support us' })).toBeVisible()
     await expect(page.getByRole('link', { name: /email us about a donation/i })).toHaveAttribute(
       'href',
@@ -46,7 +52,10 @@ test.describe('membership details and donation', () => {
     await page.goto('/el/membership')
 
     await expect(page.locator('.membership__fee strong')).toHaveText('€60')
-    await expect(page.getByText(/τραπεζικού λογαριασμού/i)).toBeVisible()
+    const bank = page.locator('.membership__bank')
+    await expect(bank.getByRole('heading', { name: 'Στοιχεία τραπεζικής μεταφοράς' })).toBeVisible()
+    await expect(bank.getByText('Όνομα λογαριασμού')).toBeVisible()
+    await expect(bank.getByText('CY24 0050 0181 0001 8101 9117 7301')).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Υποστηρίξτε μας' })).toBeVisible()
   })
 

@@ -1316,7 +1316,7 @@
             ]
           }
         ],
-        "description": "Payment instructions for new members. Leave a short note here until the bank account is ready.",
+        "description": "The membership page currently displays the published bank details built into the site; this field is kept for future copy.",
         "name": "bankDetails",
         "type": "internationalizedArrayText",
         "title": "Bank details"

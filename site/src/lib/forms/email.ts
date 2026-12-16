@@ -8,8 +8,10 @@ import {
 } from '../i18n/email'
 import type { FormInput } from './validate'
 
+export type MailRecipients = string | string[]
+
 export type Mail = {
-  to: string
+  to: MailRecipients
   subject: string
   html: string
   attachments?: { filename: string; content: string }[]
@@ -31,7 +33,7 @@ const document = (title: string, body: string): string =>
 export function buildMembershipMails(
   input: FormInput,
   lang: Locale,
-  to: string,
+  to: MailRecipients,
   cvBase64 = '',
 ): Mail[] {
   const fields = [
@@ -73,7 +75,7 @@ export function buildMembershipMails(
 export function buildContactMail(
   input: FormInput,
   lang: Locale,
-  to: string,
+  to: MailRecipients,
 ): Mail[] {
   const fields = [
     row('Name', input.name ?? ''),

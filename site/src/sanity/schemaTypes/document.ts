@@ -275,7 +275,7 @@ export default [
         title: 'Bank details',
         type: 'internationalizedArrayText',
         description:
-          'Payment instructions for new members. Leave a short note here until the bank account is ready.',
+          'The membership page currently displays the published bank details built into the site; this field is kept for future copy.',
       }),
       defineField({
         name: 'donation',

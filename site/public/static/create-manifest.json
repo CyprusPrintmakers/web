@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-12-11T07:36:41.747Z",
+  "createdAt": "2026-12-16T11:35:26.376Z",
   "studioVersion": "6.20.0",
   "version": 3,
   "workspaces": [
@@ -15,7 +15,7 @@
       },
       "name": "default",
       "projectId": "hyel0os7",
-      "schema": "f35469c9.create-schema.json",
+      "schema": "c289a86c.create-schema.json",
       "title": "Cyprus Printmakers Association",
       "tools": "a1fd46b5.create-tools.json"
     }
