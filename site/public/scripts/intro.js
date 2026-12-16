@@ -165,17 +165,20 @@
       let paragraph
       if (hasBody) {
         // Keep the effect timeline linear so the offsets below are real
-        // milliseconds; ease the individual segments instead.
+        // milliseconds; ease the individual segments instead. The hero text
+        // runs at 2× the original 3.9s pacing (in 1.5s, hold 4.6s, wipe out
+        // 0.9s) before the home page is revealed.
+        const duration = 7800
         paragraph = play(body,
           [
             { opacity: 0, clipPath: 'inset(0 0 100% 0)', offset: 0 },
-            { opacity: 0, clipPath: 'inset(0 0 100% 0)', offset: 250 / 3900, easing: 'ease-out' },
-            { opacity: 1, clipPath: 'inset(0)', offset: 1000 / 3900 },
-            { opacity: 1, clipPath: 'inset(0)', offset: 3300 / 3900, easing: 'ease-out' },
-            { opacity: 1, clipPath: 'inset(100% 0 0 0)', offset: 3750 / 3900, easing: 'ease-out' },
+            { opacity: 0, clipPath: 'inset(0 0 100% 0)', offset: 500 / duration, easing: 'ease-out' },
+            { opacity: 1, clipPath: 'inset(0)', offset: 2000 / duration },
+            { opacity: 1, clipPath: 'inset(0)', offset: 6600 / duration, easing: 'ease-out' },
+            { opacity: 1, clipPath: 'inset(100% 0 0 0)', offset: 7500 / duration, easing: 'ease-out' },
             { opacity: 0, clipPath: 'inset(100% 0 0 0)', offset: 1 },
           ],
-          { duration: 3900 },
+          { duration },
         )
         paragraph.finished.then(() => { if (!cleaned) body.style.visibility = 'hidden' }, done)
       }

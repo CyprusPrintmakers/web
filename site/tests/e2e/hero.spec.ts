@@ -10,8 +10,8 @@ test('the cover plays on its own and finishes quickly', async ({ page }) => {
   await expect(page.getByRole('button', { name: /Skip intro/ })).toBeVisible()
   await expect(page.locator('h1[data-hero-lockup]')).toBeHidden()
 
-  await expect(page.locator('[data-home-intro]')).toBeHidden({ timeout: 9000 })
-  expect(Date.now() - started).toBeLessThan(7000)
+  await expect(page.locator('[data-home-intro]')).toBeHidden({ timeout: 13000 })
+  expect(Date.now() - started).toBeLessThan(11000)
   await expect(page.locator('h1[data-hero-lockup]')).toBeVisible()
   expect(await page.evaluate(() => document.activeElement?.tagName.toLowerCase())).not.toBe(
     'main',
@@ -36,9 +36,9 @@ test('the cover plays without a click and keeps the page out of reach', async ({
   await page.waitForFunction(() => document.documentElement.dataset.intro === 'moving')
   const body = page.locator('[data-hero-intro-body]')
 
-  // ~500 ms into the paragraph, it must be mid-reveal: soft opacity and a
-  // still-closing downward mask, not instantly fully opaque.
-  await page.waitForTimeout(500)
+  // ~750 ms into the doubled paragraph timeline, it must still be mid-reveal:
+  // soft opacity and a still-closing downward mask, not instantly opaque.
+  await page.waitForTimeout(750)
   const mid = await body.evaluate(el => {
     const style = getComputedStyle(el)
     return { opacity: Number(style.opacity), clip: style.clipPath }
